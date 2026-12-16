@@ -1,0 +1,62 @@
+# Pipeline del despliegue DGA (GitLab de bluex). Azure usa .github/workflows/.
+# Se dispara al cambiar release.ini: subir la versión ahí y hacer push a main.
+# deploy-dev hace commit "[skip ci] DEV image update" en main del GitLab: hay que
+# hacer pull de ese remoto antes del próximo push.
+
+stages:
+  - seguridad
+  - package
+  - deploy-dev
+
+variables:
+  BX_REMOTE_ORIGIN: $CI_SERVER_PROTOCOL://$BX_INTEGRATION_USER:$BX_PUSH_TOKEN@$CI_SERVER_HOST/$CI_PROJECT_PATH.git
+  BX_REGISTRY_IMAGE: $HARBOR_HOST/jarvis/frontend/$CI_PROJECT_NAME
+
+# Falla si el árbol versionado contiene una credencial. Solo revisa el estado
+# actual (--no-git): la contraseña que estuvo en application-dev.yaml sigue en
+# el historial y se invalida rotándola, no reescribiéndolo.
+gitleaks:
+  stage: seguridad
+  image:
+    name: zricethezav/gitleaks:v8.21.2
+    entrypoint: [""]
+  script:
+    - gitleaks detect --no-git --source "$CI_PROJECT_DIR" --config "$CI_PROJECT_DIR/.gitleaks.toml" --redact --verbose
+
+docker-build:
+  stage: package
+  image:
+    name: gcr.io/kaniko-project/executor:debug
+    entrypoint: [""]
+  script:
+    - CI_VERSION=$(cat release.ini | grep version | head -1 | awk -F= "{ print $2 }" | sed 's/[version:,\",]//g' | tr -d '[[:space:]]')
+    - mkdir -p /kaniko/.docker
+    - echo "{\"auths\":{\"$HARBOR_HOST\":{\"auth\":\"$(echo -n $HARBOR_USERNAME:$HARBOR_PASSWORD | base64 | tr -d '\n')\"}}}" > /kaniko/.docker/config.json
+    - /kaniko/executor
+      --context "$CI_PROJECT_DIR"
+      --dockerfile "$CI_PROJECT_DIR/Dockerfile"
+      --destination "$BX_REGISTRY_IMAGE:$CI_VERSION"
+      --push-retry=3
+      --skip-tls-verify
+  only:
+    changes:
+      - release.ini
+
+deploy-dev:
+  stage: deploy-dev
+  image: $BX_KUSTOMIZE_IMAGE
+  before_script:
+    - git config --global user.email $BX_INTEGRATION_MAIL
+    - git config --global user.name $BX_INTEGRATION_USER
+  script:
+    - cd $CI_PROJECT_DIR
+    - CI_VERSION=$(cat release.ini | grep version | head -1 | awk -F= "{ print $2 }" | sed 's/[version:,\",]//g' | tr -d '[[:space:]]')
+    - git fetch $BX_REMOTE_ORIGIN $CI_DEFAULT_BRANCH
+    - git checkout -B $CI_DEFAULT_BRANCH FETCH_HEAD
+    - cd deployment/dev
+    - kustomize edit set image $BX_REGISTRY_IMAGE:$CI_VERSION
+    - cat kustomization.yaml
+    - git diff --quiet HEAD || (git commit -am '[skip ci] DEV image update' && git push $BX_REMOTE_ORIGIN $CI_DEFAULT_BRANCH)
+  only:
+    changes:
+      - release.ini

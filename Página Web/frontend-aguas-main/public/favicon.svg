@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <linearGradient id="waterGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#4FC3F7;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0277BD;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+
+  <!-- Gota de agua -->
+  <path d="M 50 10 C 50 10, 25 35, 25 55 C 25 69.33 36.67 81 51 81 C 65.33 81 77 69.33 77 55 C 77 35, 50 10, 50 10 Z"
+        fill="url(#waterGradient)"
+        stroke="#01579B"
+        stroke-width="2"/>
+
+  <!-- Reflejo de luz -->
+  <ellipse cx="42" cy="35" rx="8" ry="12" fill="#B3E5FC" opacity="0.6"/>
+
+  <!-- Onda interna pequeña -->
+  <path d="M 35 58 Q 42 55, 50 58 T 65 58"
+        stroke="#81D4FA"
+        stroke-width="1.5"
+        fill="none"
+        opacity="0.7"/>
+</svg>

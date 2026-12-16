@@ -1,0 +1,36 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: aguas-transparentes
+  namespace: argocd
+spec:
+  description: aguas-transparentes-project
+  clusterResourceWhitelist:
+    - group: '*'
+      kind: '*'
+  destinations:
+    - namespace: 'dga-frontend'
+      server: '*'
+  sourceRepos:
+    - '*'
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: aguas-transparentes
+  namespace: argocd
+spec:
+  destination:
+    namespace: dga-frontend
+    server: https://kubernetes.default.svc
+  project: aguas-transparentes
+  source:
+    path: deployment/dev
+    repoURL: https://gitlab.bluex.dev/front-end/aguas-transparentes.git
+    targetRevision: main
+  syncPolicy:
+    syncOptions:
+      - CreateNamespace=true
+    automated:
+      selfHeal: true
+      prune: true

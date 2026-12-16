@@ -1,0 +1,320 @@
+import Cargando from '../UI/Cargando.jsx';
+import { ButtonOpenCloseSidebar } from '../Buttons/ButtonOpenCloseSidebar';
+import { EstadisticBox } from '../UI/EstadisticBox';
+import { SelectorTipoExtraccion, etiquetaTipoExtraccion } from '../UI/SelectorTipoExtraccion.jsx';
+import { GraphicsLoadingSkeleton } from '../UI/ChartSkeleton';
+import TimeSeriesChartPair from '../charts/TimeSeriesChartPair';
+import { useEffect, useState, useRef } from "react";
+import ApiService from '../../services/apiService';
+import { obtenerTopUsuarios } from '../../utils/topUsuarios.js';
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Cell } from 'recharts';
+import { parseFechaLocal } from '../../utils/fechaLocal';
+import { useFocoAlMontar } from '../../hooks/useFocoAlMontar.js';
+import { INK } from '../charts/base/tema.js';
+
+export default function SidebarSubcuenca({
+  subcuencaAnalysis,
+  subcuencaLoading,
+  graphicsSubcuencasLoading,
+  graficosData,
+  setRightSidebarAbiertoSubcuencas,
+  loadSubcuencasGraphics,
+  apiService
+}) {
+
+  const panelRef = useFocoAlMontar();
+  const [isOpen, setIsOpen] = useState(false);
+  const [topUsuarios, setTopUsuarios] = useState([]);
+  const [statsPorTipo, setStatsPorTipo] = useState(null);
+  const [loadingStatsPorTipo, setLoadingStatsPorTipo] = useState(false);
+  const [loadingUsuarios, setLoadingUsuarios] = useState(false);
+  // Filtra el panel completo, no solo los gráficos: superficial y subterránea
+  // difieren en órdenes de magnitud y un resumen que las promedie no describe
+  // nada. Se arranca en superficial. Ver SelectorTipoExtraccion.
+  const [filtroTipoExtraccion, setFiltroTipoExtraccion] = useState(false);
+  const isInitialMount = useRef(true);
+
+  // Recargar gráficos si cambia el filtro y ya estaban cargados/cargándose
+  useEffect(() => {
+    if (isInitialMount.current) {
+      isInitialMount.current = false;
+      return;
+    }
+    if (graphicsSubcuencasLoading.caudal !== 0) {
+      loadSubcuencasGraphics(filtroTipoExtraccion);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [filtroTipoExtraccion]);
+
+  useEffect(() => {
+    setTimeout(() => {
+      setIsOpen(true);
+    }, 100);
+  }, []);
+
+  // El bloque del tipo elegido. La API devuelve las dos claves siempre, con
+  // ceros cuando el grupo no tiene obras.
+  const statsTipo = statsPorTipo
+    ? statsPorTipo[filtroTipoExtraccion ? 'subterranea' : 'superficial']
+    : null;
+  const etiquetaTipo = etiquetaTipoExtraccion(filtroTipoExtraccion);
+  const sinObrasDelTipo = statsTipo != null && !statsTipo.obras_con_datos;
+
+  // Los gráficos se dibujan al abrir el panel; el estado vuelve a 0 al elegir otra unidad.
+  useEffect(() => {
+    if (graphicsSubcuencasLoading.caudal === 0 && !subcuencaLoading && !(!subcuencaAnalysis.codigoSubcuenca || !subcuencaAnalysis.codigoCuenca)) {
+      loadSubcuencasGraphics(filtroTipoExtraccion);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [graphicsSubcuencasLoading.caudal, subcuencaLoading, subcuencaAnalysis?.codigoSubcuenca, subcuencaAnalysis?.codigoCuenca]);
+
+  // Cargar usuarios cuando se soliciten los gráficos
+  useEffect(() => {
+    // Si graphicsSubcuencasLoading.caudal no es 0, significa que se pulsó el botón "Cargar Gráficos"
+    if (subcuencaAnalysis && subcuencaAnalysis.codigoSubcuenca && apiService && graphicsSubcuencasLoading.caudal !== 0 && topUsuarios.length === 0) {
+      setLoadingUsuarios(true);
+
+      // Usuarios, no informantes: el informante carga la medición, el usuario
+      // es el titular del derecho. La API los devuelve ya ordenados por número
+      // de obras (cat. 3.8); no se reordena acá.
+      obtenerTopUsuarios('subcuenca', subcuencaAnalysis.codigoSubcuenca, apiService)
+        .then(data => {
+          setTopUsuarios(data || []);
+        })
+        .catch(err => {
+          console.error("Error al cargar usuarios:", err);
+          setTopUsuarios([]);
+        })
+        .finally(() => {
+          setLoadingUsuarios(false);
+        });
+    }
+    // Limpiar el top de usuarios si se cierra o cambia de subcuenca sin apretar el botón
+    if (graphicsSubcuencasLoading.caudal === 0) {
+      setTopUsuarios([]);
+    }
+  }, [subcuencaAnalysis, graphicsSubcuencasLoading, apiService]);
+
+  // Estadísticas separadas por tipo de extracción (cat. 3.6 y 3.7)
+  useEffect(() => {
+    const codigo = subcuencaAnalysis?.codigoSubcuenca;
+    if (!codigo || !apiService) {
+      setStatsPorTipo(null);
+      return;
+    }
+    let vigente = true;
+    setLoadingStatsPorTipo(true);
+    apiService.getCuencasStatsPorTipo({ cod_subcuenca: codigo })
+      .then(data => { if (vigente) setStatsPorTipo(data); })
+      .catch(() => { if (vigente) setStatsPorTipo(null); })
+      .finally(() => { if (vigente) setLoadingStatsPorTipo(false); });
+    // Una respuesta vieja no debe pisar la de la cuenca que se está mirando
+    return () => { vigente = false; };
+  }, [subcuencaAnalysis?.codigoSubcuenca, apiService]);
+
+  return (
+    <div
+      ref={panelRef}
+      tabIndex={-1}
+      role="region"
+      aria-label="Análisis de la subcuenca"
+      data-sidebar="right"
+      className={`
+        fixed inset-0 z-[1000] bg-white text-sm overflow-y-auto outline-none
+        p-4 space-y-6
+        md:absolute md:inset-auto md:right-0 md:top-0 md:h-full md:shadow-md
+        md:p-6 lg:p-8
+        w-screen md:w-[24rem] lg:w-[32rem] xl:w-[45rem]
+
+        transform transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none
+        ${isOpen ? "translate-x-0" : "translate-x-full"}
+      `}
+    >
+
+      <ButtonOpenCloseSidebar toggleSidebar={setRightSidebarAbiertoSubcuencas} setIsOpen={setIsOpen} />
+
+      <h2 className="text-2xl font-bold border-b pb-2 mt-2">Análisis de Subcuenca</h2>
+
+      {subcuencaAnalysis.codigoSubcuenca === 'sin_registro' ? (
+        <h3 className="text-lg font-semibold">
+          Registros sin subcuenca de: <span className="text-cyan-800 font-bold">{subcuencaAnalysis.nombreCuenca}</span>
+        </h3>
+      ) : (
+        <h3 className="text-lg font-semibold">
+          Subcuenca: <span className="text-cyan-800 font-bold">{subcuencaAnalysis.nombreSubcuenca}</span>
+        </h3>
+      )}
+
+      {/* Primero de todo: gobierna el panel entero. */}
+      <SelectorTipoExtraccion
+        valor={filtroTipoExtraccion}
+        onChange={setFiltroTipoExtraccion}
+        disabled={subcuencaLoading}
+      />
+
+      {/* Periodo de análisis */}
+      {!subcuencaLoading && subcuencaAnalysis.primera_fecha_medicion && subcuencaAnalysis.ultima_fecha_medicion && (
+        <p className="text-sm text-gray-600">
+          {/* No filtrado: stats_por_tipo no devuelve fechas. */}
+          <strong>Periodo de análisis</strong> <span className="text-gray-500">(toda la subcuenca)</span>:{' '}
+          {parseFechaLocal(subcuencaAnalysis.primera_fecha_medicion).toLocaleDateString('es-CL', {
+            day: '2-digit',
+            month: 'short',
+            year: 'numeric'
+          }).replace('.', '')}{' - '}
+          {parseFechaLocal(subcuencaAnalysis.ultima_fecha_medicion).toLocaleDateString('es-CL', {
+            day: '2-digit',
+            month: 'short',
+            year: 'numeric'
+          }).replace('.', '')}
+        </p>
+      )}
+
+      {/* Estadísticos */}
+      {!subcuencaLoading ? (
+        <div className="space-y-4 pt-2">
+          <h3 className="text-base font-semibold text-gray-700">
+            Análisis Estadístico —{' '}
+            <span className="text-cyan-800">{etiquetaTipo}</span>
+          </h3>
+
+          {loadingStatsPorTipo ? (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-4">
+              {Array.from({ length: 6 }).map((_, i) => (
+                <div key={i} className="h-20 bg-gray-100 rounded-lg animate-pulse border" />
+              ))}
+            </div>
+          ) : sinObrasDelTipo ? (
+            <p className="text-sm text-gray-500">
+              Esta subcuenca no tiene obras con {etiquetaTipo} registrada.
+            </p>
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-4">
+              <EstadisticBox boxcolor="blue" label="Total de registros con caudal" value={statsTipo?.total_mediciones} />
+              <EstadisticBox boxcolor="cyan" label="N° de obras con datos" value={statsTipo?.obras_con_datos} />
+              <EstadisticBox boxcolor="cyan" label="Caudal total (L/s)" value={statsTipo?.caudal_total} />
+              <EstadisticBox boxcolor="green" label="Caudal promedio (L/s)" value={statsTipo?.caudal_promedio} />
+              <EstadisticBox boxcolor="yellow" label="Caudal mínimo (L/s)" value={statsTipo?.caudal_minimo} />
+              <EstadisticBox boxcolor="red" label="Caudal máximo (L/s)" value={statsTipo?.caudal_maximo} />
+              {/* "entre obras": dispersión del caudal promedio de una obra a otra
+                  dentro del tipo elegido, no de las mediciones individuales. */}
+              <EstadisticBox boxcolor="purple" label="Desviación estándar entre obras (L/s)" value={statsTipo?.caudal_desviacion_estandar} />
+            </div>
+          )}
+        </div>
+      ) : (
+        <div className="space-y-2 mt-16 mx-auto flex justify-center">
+          <Cargando />
+        </div>
+      )}
+
+      {/* Mostrar loader o gráficos según el estado de cada uno */}
+      {graphicsSubcuencasLoading.caudal !== 0 && (
+          <div className="space-y-10 mt-6 border-t pt-6">
+            <h3 className="text-lg font-semibold">
+              Gráficos de Series de Tiempo —{' '}
+              <span className="text-cyan-800">{etiquetaTipo}</span>
+            </h3>
+
+            {/* Gráficos de Caudal */}
+            {graphicsSubcuencasLoading.caudal === 1 && (
+              <div className="space-y-10">
+                <div className="w-full h-[260px] md:h-80 lg:h-96 animate-pulse">
+                  <div className="h-4 bg-gray-300 rounded w-32 mb-1"></div>
+                  <div className="w-full h-full bg-gray-100 rounded-lg border flex items-center justify-center">
+                    <div className="flex items-center space-x-2 text-gray-500">
+                      <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-cyan-600"></div>
+                      <span className="text-sm font-medium">Cargando Caudal...</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+            {graphicsSubcuencasLoading.caudal === 2 && (
+              graficosData.caudal?.mensual?.length > 0 ? (
+                <TimeSeriesChartPair
+                  key={`caudal-${subcuencaAnalysis?.codigoSubcuenca}`}
+                  dataMensual={graficosData.caudal.mensual}
+                  dataDiario={graficosData.caudal.diario}
+                  titulo="Caudal"
+                  unidad="L/s"
+                  valueKey="caudal"
+                />
+              ) : (
+                <div className="w-full p-6 bg-gray-50 rounded-lg border border-gray-200">
+                  <p className="text-sm text-gray-600 text-center">
+                    No hay datos de caudal disponibles para esta subcuenca en el período especificado.
+                  </p>
+                </div>
+              )
+            )}
+            {graphicsSubcuencasLoading.caudal === 3 && (
+              <div className="w-full p-6 bg-red-50 rounded-lg border border-red-200">
+                <p className="text-sm text-red-600 text-center">
+                  No se encontraron datos de caudal para esta subcuenca.
+                </p>
+              </div>
+            )}
+
+            {/* Top Usuarios */}
+            {(topUsuarios.length > 0 || loadingUsuarios) && (
+              <div className="mt-6 border-t pt-6">
+                {/* Sin filtrar por tipo: dw.Usuario_Obra no arrastra
+                    es_pozo_subterraneo. Se aclara para no confundirlo con el
+                    filtro de arriba. */}
+                <h3 className="text-lg font-semibold mb-1 text-gray-700">Top 10 Usuarios en la Subcuenca</h3>
+                <p className="text-xs text-gray-500 mb-4">Incluye los dos tipos de extracción.</p>
+
+                {loadingUsuarios ? (
+                  <div className="flex items-center justify-center w-full h-[260px] md:h-80 lg:h-96 bg-gray-100 rounded-lg border">
+                    <div className="flex items-center space-x-2 text-gray-500">
+                      <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-cyan-600"></div>
+                      <span className="text-sm font-medium">Cargando Usuarios...</span>
+                    </div>
+                  </div>
+                ) : topUsuarios.length > 0 ? (
+                  <div className="w-full h-[260px] md:h-80 lg:h-96">
+                    <ResponsiveContainer width="100%" height="100%">
+                      <BarChart
+                        data={topUsuarios}
+                        layout="vertical"
+                        margin={{ top: 8, right: 10, left: 5, bottom: 20 }}
+                      >
+                        <CartesianGrid strokeDasharray="3 3" horizontal={false} vertical={true} />
+                        <XAxis
+                          type="number"
+                          tick={{ fontSize: 12 }}
+                          tickFormatter={(v) => v.toLocaleString('es-CL')}
+                        />
+                        <YAxis
+                          dataKey="nombre"
+                          type="category"
+                          axisLine={false}
+                          tickLine={false}
+                          tick={{ fontSize: 12, fill: INK.secundario }}
+                          width={140}
+                        />
+                        <Tooltip
+                          cursor={{ fill: '#f3f4f6' }}
+                          contentStyle={{ borderRadius: '8px', border: '1px solid #e5e7eb', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)', fontSize: '0.875rem' }}
+                          formatter={(value, _n, item) => [
+                            `${value} obras · ${(item?.payload?.reportes ?? 0).toLocaleString('es-CL')} reportes`,
+                            'Usuario'
+                          ]}
+                        />
+                        <Bar dataKey="obras" radius={[0, 4, 4, 0]} barSize={20} fill="#0ea5e9">
+                          {topUsuarios.map((entry, index) => (
+                            <Cell key={`cell-${index}`} fill="#0ea5e9" />
+                          ))}
+                        </Bar>
+                      </BarChart>
+                    </ResponsiveContainer>
+                  </div>
+                ) : null}
+              </div>
+            )}
+          </div>
+        )}
+    </div>
+  );
+}

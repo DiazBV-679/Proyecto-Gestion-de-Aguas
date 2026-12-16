@@ -1,0 +1,36 @@
+# Frontend (Astro) -> Azure Static Web Apps. Solo producción: push a `main`.
+# El desarrollo (rama `dev`) es local: `npm run dev` con PUBLIC_API_URL en .env.
+# No hay entornos de preview (ni por rama ni por PR): así los logs y la analítica
+# de Application Insights son siempre de producción.
+# Secretos del repo: PUBLIC_API_URL (obligatorio), PUBLIC_APPINSIGHTS_CONNECTION_STRING
+# (opcional, activa la analítica de src/utils/analitica.js) y el token de la SWA.
+
+name: Azure Static Web Apps CI/CD
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  build_and_deploy_job:
+    runs-on: ubuntu-latest
+    name: Build and Deploy Job
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+
+      - name: Build And Deploy
+        id: builddeploy
+        uses: Azure/static-web-apps-deploy@v1
+        with:
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN_BLACK_POND_0A70CCF0F }}
+          repo_token: ${{ secrets.GITHUB_TOKEN }}
+          action: "upload"
+          app_location: "/"
+          api_location: ""
+          output_location: "dist"
+        env:
+          NODE_ENV: production
+          PUBLIC_API_URL: ${{ secrets.PUBLIC_API_URL }}
+          PUBLIC_APPINSIGHTS_CONNECTION_STRING: ${{ secrets.PUBLIC_APPINSIGHTS_CONNECTION_STRING }}

@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: aguas-transparentes-config
+  labels:
+    app: aguas-transparentes
+data:
+  # Base de la API, sin /api: los endpoints ya lo traen (src/constants/apiEndpoints.js).
+  PUBLIC_API_URL: 'https://sniaqa.mop.gob.cl/api-aguas-transparentes'
+  # Orígenes extra para connect-src. Vacío porque la API va en el mismo origen.
+  CSP_CONNECT_SRC: ''

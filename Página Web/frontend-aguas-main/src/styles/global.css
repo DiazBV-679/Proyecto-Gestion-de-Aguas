@@ -1,0 +1,435 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+/* La leyenda hereda la fuente de la app (Leyend.jsx le copia la del body) */
+.custom-legend,
+.custom-legend * {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* El selector de vista del mapa (LayerSelector, z-999) abre su menú hacia abajo y
+   la leyenda, en la esquina inferior derecha, lo tapaba: los controles de
+   Leaflet son z-1000. Las esquinas inferiores bajan a 998, por debajo del
+   selector. No se sube el selector, porque pasaría por encima de los sidebars
+   (fixed, z-1000). */
+.leaflet-bottom {
+  z-index: 998 !important;
+}
+
+/* Asegurar que la leyenda esté por encima de la atribución */
+.custom-legend {
+  z-index: 1000 !important;
+  margin-bottom: 5px !important;
+}
+
+/* Ajustar la atribución de Leaflet para que no se solape */
+.leaflet-control-attribution {
+  font-size: 12px !important;
+  max-width: 100% !important;
+  background: rgba(255, 255, 255, 0.9) !important;
+  padding: 2px 5px !important;
+  line-height: 1.2 !important;
+}
+
+/* Optimización para móviles */
+@media (max-width: 768px) {
+  .custom-legend {
+    margin-bottom: 80px !important;
+    margin-right: 8px !important;
+    max-height: 120px !important;
+    overflow: visible !important;
+  }
+
+  .leaflet-control-attribution {
+    font-size: 12px !important;
+    padding: 1px 2px !important;
+    margin-right: 0 !important;
+    margin-bottom: 0 !important;
+    position: absolute !important;
+    bottom: 0 !important;
+    right: 0 !important;
+  }
+
+  /* Hacer la atribución más compacta en móviles */
+  .leaflet-control-attribution {
+    display: block !important;
+    max-width: calc(100vw - 120px) !important;
+    white-space: normal !important;
+    text-align: right !important;
+    line-height: 1.25 !important;
+  }
+
+  /* Asegurar espacio entre leyenda y atribución */
+  .leaflet-bottom.leaflet-right {
+    display: flex !important;
+    flex-direction: column-reverse !important;
+    align-items: flex-end !important;
+    gap: 2px !important;
+    padding-bottom: 2px !important;
+    padding-right: 5px !important;
+  }
+
+  /* Asegurar que la leyenda tenga espacio suficiente */
+  .leaflet-bottom.leaflet-right .custom-legend {
+    margin-bottom: 80px !important;
+  }
+}
+
+/* Alto del encabezado (WaterNavbar). El mapa ocupa el resto del viewport. */
+:root {
+  --header-h: 4rem;
+}
+
+.map-altura {
+  height: calc(100vh - var(--header-h));
+  height: calc(100dvh - var(--header-h));
+}
+
+/* Asegurar que el sidebar de filtros contenga todo el contenido correctamente */
+.leaflet-container {
+  overflow: hidden !important;
+}
+
+/* En móviles, asegurar que el sidebar cubra completamente y no se vea nada por los lados */
+@media (max-width: 640px) {
+  /* Sidebar de filtros en móviles */
+  .absolute.left-0.top-0.bg-white.shadow-md {
+    width: 100vw !important;
+    max-width: 100vw !important;
+  }
+}
+
+/* Safe area inset para dispositivos móviles */
+.safe-area-inset-bottom {
+  padding-bottom: max(1.5rem, env(safe-area-inset-bottom)) !important;
+}
+.leaflet-draw {
+  z-index: 10000 !important;
+}
+
+
+.cuenca-analizar,
+.subcuenca-analizar {
+  display: inline-block;
+  cursor: pointer;
+  font-weight: bold;
+  background: linear-gradient(270deg,
+    #1fb6ff,
+    #28c6b9,
+    #9b59b6,
+    #f67280,
+    #1fb6ff
+  );
+  background-size: 400% 100%;
+
+  /* Compatibilidad completa */
+  background-clip: text;
+  -webkit-background-clip: text;
+
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+
+  animation: degradadoFluyendo 3s linear infinite;
+  text-decoration: underline;
+}
+
+.cuenca-analizar:hover,
+.subcuenca-analizar:hover {
+  filter: drop-shadow(0 0 6px rgba(31, 182, 255, 0.6));
+  transform: scale(1.05);
+  text-decoration-thickness: 2px;
+}
+
+@keyframes degradadoFluyendo {
+  0%   { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* Sobrescribir estilos default de MarkerCluster */
+.marker-cluster-small,
+.marker-cluster-medium,
+.marker-cluster-large {
+  background-color: rgba(46, 123, 204, 0.4) !important;  /* azul translúcido */
+  border: 2px solid rgba(46, 123, 204, 0.4) !important;  /* borde azul */
+}
+
+.leaflet-control-zoom{
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+.leaflet-draw-toolbar{
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+}
+
+.leaflet-touch .leaflet-control-layers, .leaflet-touch .leaflet-bar {
+  border: 0 !important;
+  background-clip: padding-box !important;
+}
+
+.leaflet-draw-draw-polyline,
+.leaflet-draw-draw-polygon,
+.leaflet-draw-draw-circle,
+.leaflet-draw-edit-remove,
+.leaflet-control-zoom-in,
+.leaflet-control-zoom-out {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  /* border: 1px solid #10b981; */
+}
+
+/* 🔹 Hover bonito */
+.leaflet-control-zoom a:hover,
+.leaflet-draw-toolbar a:hover {
+  transform: scale(1.5);
+}
+
+.leaflet-control-zoom a:hover {
+  background: #ecfeff;
+}
+
+/* 🔹 Escala base de todas las herramientas (zoom + draw) */
+.leaflet-control-zoom a,
+.leaflet-draw-toolbar a {
+  transform: scale(1.3);
+  transform-origin: center;
+  transition: transform 0.2s ease, background 0.2s ease;
+  background: #f8fafc; /* fondo claro inicial */
+  margin: 0.25rem 0; /* espacio vertical pequeño entre botones */
+}
+
+/* 🔹 Separación especial entre controles de zoom y draw */
+.leaflet-control-zoom {
+  margin-bottom: 1rem; /* separación de 2rem hacia abajo */
+}
+
+/* 🔹 Botón eliminar */
+.leaflet-draw-edit-remove {
+  background: #f8fafc !important;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease, transform 0.2s ease;
+  position: relative;
+}
+
+.leaflet-draw-edit-remove::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 20px;
+  height: 20px;
+  background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="%23374151" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-12"/><path d="M9 7V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3"/></svg>') no-repeat center;
+  background-size: contain;
+}
+
+.leaflet-draw-edit-remove:hover {
+  background: #fee2e2 !important;
+  transform: scale(1.1);
+}
+
+.leaflet-draw-edit-remove:hover::before {
+  filter: brightness(0) invert(1);
+}
+
+/* 🔹 Botón polygon */
+.leaflet-draw-draw-polygon {
+  background: #f8fafc !important;
+  border-radius: 8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.leaflet-draw-draw-polygon::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 20px;
+  height: 20px;
+  background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="%23374151" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M12 5m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /><path d="M19 8m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /><path d="M5 11m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /><path d="M15 19m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /><path d="M6.5 9.5l3.5 -3" /><path d="M14 5.5l3 1.5" /><path d="M18.5 10l-2.5 7" /><path d="M13.5 17.5l-7 -5" /></svg>') no-repeat center;
+  background-size: contain;
+}
+
+.leaflet-draw-draw-polygon:hover {
+  background: #ecfeff !important;
+  transform: scale(1.1);
+}
+
+.leaflet-draw-draw-polygon:hover::before {
+  filter: brightness(0) invert(1);
+}
+
+/* 🔹 Botón polyline */
+.leaflet-draw-draw-polyline {
+  background: #f8fafc !important;
+  border-radius: 8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.leaflet-draw-draw-polyline::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 20px;
+  height: 20px;
+  background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="%23374151" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M6 18m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /><path d="M18 6m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /><path d="M7.5 16.5l9 -9" /></svg>') no-repeat center;
+  background-size: contain;
+}
+
+.leaflet-draw-draw-polyline:hover {
+  background: #ecfeff !important;
+  transform: scale(1.1);
+}
+
+.leaflet-draw-draw-polyline:hover::before {
+  filter: brightness(0) invert(1);
+}
+
+/* 🔹 Botón circle */
+.leaflet-draw-draw-circle {
+  background: #f8fafc !important;
+  border-radius: 8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.leaflet-draw-draw-circle::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 20px;
+  height: 20px;
+  background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="%23374151" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" /></svg>') no-repeat center;
+  background-size: contain;
+}
+
+.leaflet-draw-draw-circle:hover {
+  background: #ecfeff !important;
+  transform: scale(1.1);
+}
+
+.leaflet-draw-draw-circle:hover::before {
+  filter: brightness(0) invert(1);
+}
+
+/* Animación fadeInScale para paneles expandibles (LayerSelector) */
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-fadeInScale {
+  animation: fadeInScale 0.2s ease-out forwards;
+}
+
+
+/* Barra de scroll delgada para los paneles laterales.
+   scrollbar-width cubre Firefox; ::-webkit-scrollbar, Chrome y Safari. */
+.scrollbar-delgada {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+
+.scrollbar-delgada::-webkit-scrollbar {
+  width: 8px;
+}
+
+.scrollbar-delgada::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar-delgada::-webkit-scrollbar-thumb {
+  background-color: #cbd5e1;
+  border-radius: 9999px;
+}
+
+.scrollbar-delgada::-webkit-scrollbar-thumb:hover {
+  background-color: #6b6a64;
+}
+
+/* Pantallas táctiles: los controles del mapa (zoom y dibujo) miden 30 px y la
+   regla de arriba los escala 1,3 (39 px). Se llevan a 44 px efectivos, con más
+   espacio entre ellos para que no se toquen, y se quita el agrandado al pasar
+   el dedo (en táctil el hover queda "pegado" tras el toque y los pisaba). */
+@media (pointer: coarse) {
+  .leaflet-control-zoom a,
+  .leaflet-draw-toolbar a {
+    transform: scale(1.46);
+    margin: 0.5rem 0;
+  }
+  .leaflet-control-zoom a:hover,
+  .leaflet-draw-toolbar a:hover,
+  .leaflet-draw-edit-remove:hover {
+    transform: scale(1.46);
+  }
+  .leaflet-control-zoom {
+    margin-bottom: 1.25rem;
+  }
+}
+
+/* Celular horizontal (alto bajo): la columna de zoom y dibujo mide ~280 px y el mapa
+   unos 326. Se compactan los controles y la leyenda se corre a la izquierda de la
+   columna para que no la tape. */
+@media (max-height: 560px) {
+  .leaflet-control-zoom a,
+  .leaflet-draw-toolbar a {
+    transform: scale(1);
+    margin: 0.125rem 0;
+  }
+  .leaflet-control-zoom {
+    margin-bottom: 0.5rem;
+  }
+  .leaflet-bottom.leaflet-right .custom-legend {
+    margin-right: 56px !important;
+    margin-bottom: 8px !important;
+  }
+}
+
+/* Quien pide menos movimiento no recibe entradas ni gradientes animados */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

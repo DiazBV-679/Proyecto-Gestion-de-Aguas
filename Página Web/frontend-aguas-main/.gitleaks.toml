@@ -1,0 +1,15 @@
+# Reglas por defecto de gitleaks, más una para contraseñas en claro en
+# manifiestos de Kubernetes/ArgoCD: las por defecto no la detectan (la que
+# estuvo en deployment/application-dev.yaml pasaba sin aviso).
+[extend]
+useDefault = true
+
+[[rules]]
+id = "contrasena-en-manifiesto"
+description = "Campo password con valor literal en YAML"
+regex = '''(?i)\b(?:password|passwd|token|secret)\s*:\s*['"]?([^'"\s<{$#][^'"\s]{5,})['"]?'''
+path = '''(?i)\.ya?ml$'''
+secretGroup = 1
+
+[allowlist]
+paths = ['''node_modules/''', '''dist/''']

@@ -1,0 +1,416 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-11T15:06:17+00:00",
+  "title": "Design System: Aguas Transparentes",
+  "extensions": {
+    "colorMeta": {
+      "cian-institucional": {
+        "role": "primary",
+        "displayName": "Cian Institucional",
+        "canonical": "#0e7490",
+        "tonalRamp": [
+          "#133139",
+          "#0c637b",
+          "#118eb0",
+          "#16b9e5",
+          "#48caed",
+          "#7ed9f2",
+          "#c0e1ea",
+          "#ecf6f9"
+        ]
+      },
+      "cian-vivo": {
+        "role": "primary",
+        "displayName": "Cian Vivo",
+        "canonical": "#0891b2",
+        "tonalRamp": [
+          "#11333b",
+          "#066981",
+          "#0897b9",
+          "#0bc4f1",
+          "#3fd3f6",
+          "#77e0f9",
+          "#bee3ec",
+          "#ebf7f9"
+        ]
+      },
+      "cian-profundo": {
+        "role": "primary",
+        "displayName": "Cian Profundo",
+        "canonical": "#164e63",
+        "tonalRamp": [
+          "#182d35",
+          "#19576e",
+          "#237c9e",
+          "#2ea2ce",
+          "#5bb8db",
+          "#8bcde5",
+          "#c5dce5",
+          "#edf4f7"
+        ]
+      },
+      "cian-bruma": {
+        "role": "primary",
+        "displayName": "Cian Bruma",
+        "canonical": "#ecfeff",
+        "tonalRamp": [
+          "#0f3b3d",
+          "#008087",
+          "#00b7c1",
+          "#00eefb",
+          "#37f4ff",
+          "#71f8ff",
+          "#bcecee",
+          "#ebf9fa"
+        ]
+      },
+      "extraccion-superficial": {
+        "role": "secondary",
+        "displayName": "Naranja Superficial",
+        "canonical": "#FF5722",
+        "tonalRamp": [
+          "#3d1a0f",
+          "#872000",
+          "#c12e00",
+          "#fb3c00",
+          "#ff6737",
+          "#ff9371",
+          "#eec8bc",
+          "#faeeeb"
+        ]
+      },
+      "extraccion-subterranea": {
+        "role": "secondary",
+        "displayName": "Azul Subterráneo",
+        "canonical": "#2E7BCC",
+        "tonalRamp": [
+          "#182635",
+          "#19426e",
+          "#245f9e",
+          "#2e7ccd",
+          "#5c99da",
+          "#8bb7e5",
+          "#c5d5e5",
+          "#edf2f7"
+        ]
+      },
+      "serie-azul": {
+        "role": "tertiary",
+        "displayName": "Azul de Serie",
+        "canonical": "#2a78d6",
+        "tonalRamp": [
+          "#172536",
+          "#163f71",
+          "#1f5aa2",
+          "#2976d3",
+          "#5795df",
+          "#88b3e8",
+          "#c4d4e6",
+          "#edf2f7"
+        ]
+      },
+      "derechos-medido": {
+        "role": "tertiary",
+        "displayName": "Aqua Medido",
+        "canonical": "#1baf7a",
+        "tonalRamp": [
+          "#15372b",
+          "#127551",
+          "#1aa775",
+          "#22da98",
+          "#51e4b0",
+          "#84ecc7",
+          "#c3e8da",
+          "#edf8f4"
+        ]
+      },
+      "derechos-autorizado": {
+        "role": "tertiary",
+        "displayName": "Violeta Autorizado",
+        "canonical": "#6250d6",
+        "tonalRamp": [
+          "#1c1834",
+          "#251a6d",
+          "#35259c",
+          "#4530cc",
+          "#6d5dd9",
+          "#988ce4",
+          "#cac6e5",
+          "#efeef7"
+        ]
+      },
+      "accion-consulta": {
+        "role": "neutral",
+        "displayName": "Verde Consulta",
+        "canonical": "#15803d",
+        "tonalRamp": [
+          "#163622",
+          "#147337",
+          "#1ca54f",
+          "#25d666",
+          "#54e288",
+          "#86eaab",
+          "#c3e7d0",
+          "#edf8f1"
+        ]
+      },
+      "superficie-grafico": {
+        "role": "neutral",
+        "displayName": "Papel de Gráfico",
+        "canonical": "#fcfcfb",
+        "tonalRamp": [
+          "#2a2a23",
+          "#4d4d3a",
+          "#6e6e53",
+          "#90906c",
+          "#a9a98d",
+          "#c2c2ae",
+          "#d9d9d2",
+          "#f3f3f1"
+        ]
+      },
+      "tinta": {
+        "role": "neutral",
+        "displayName": "Tinta",
+        "canonical": "#111827",
+        "tonalRamp": [
+          "#1d232f",
+          "#293a5e",
+          "#3b5386",
+          "#4c6caf",
+          "#738dc2",
+          "#9caed4",
+          "#cbd2df",
+          "#eff1f5"
+        ]
+      },
+      "gris-borde": {
+        "role": "neutral",
+        "displayName": "Gris de Borde",
+        "canonical": "#d1d5db",
+        "tonalRamp": [
+          "#232629",
+          "#3b424c",
+          "#555e6c",
+          "#6e7b8d",
+          "#8f98a7",
+          "#afb6c1",
+          "#d2d4d8",
+          "#f1f2f3"
+        ]
+      },
+      "error": {
+        "role": "neutral",
+        "displayName": "Rojo de Error",
+        "canonical": "#dc2626",
+        "tonalRamp": [
+          "#371616",
+          "#741313",
+          "#a61b1b",
+          "#d82323",
+          "#e35252",
+          "#eb8585",
+          "#e7c3c3",
+          "#f8eded"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "titulo-marca": {
+        "displayName": "Título de marca",
+        "purpose": "Nombre del visualizador en el encabezado."
+      },
+      "titulo-panel": {
+        "displayName": "Título de panel",
+        "purpose": "Encabezado de cada panel lateral."
+      },
+      "titulo-seccion": {
+        "displayName": "Título de sección",
+        "purpose": "Títulos de tarjeta y de bloque."
+      },
+      "cuerpo": {
+        "displayName": "Cuerpo",
+        "purpose": "Texto corrido de los paneles."
+      },
+      "etiqueta": {
+        "displayName": "Etiqueta",
+        "purpose": "Rótulos, notas y ejes; 12 px es el mínimo."
+      },
+      "cifra": {
+        "displayName": "Cifra",
+        "purpose": "Valores de las cajas de estadísticas."
+      }
+    },
+    "shadows": [
+      {
+        "name": "flotante",
+        "value": "0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)",
+        "purpose": "Paneles laterales, popups y controles que cubren el mapa."
+      },
+      {
+        "name": "menu",
+        "value": "0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)",
+        "purpose": "Menú de vista del mapa y botón Filtros móvil."
+      },
+      {
+        "name": "modal",
+        "value": "0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1)",
+        "purpose": "Diálogos de descarga, detalles y gráfico ampliado."
+      }
+    ],
+    "motion": [
+      {
+        "name": "panel-lateral",
+        "value": "500ms ease-in-out (translateX)",
+        "purpose": "Apertura y cierre de los paneles laterales."
+      },
+      {
+        "name": "interruptor",
+        "value": "260ms cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Pulgar y pista del interruptor; sin transición con reduced-motion."
+      },
+      {
+        "name": "modal",
+        "value": "200ms ease-out (fadeInScale)",
+        "purpose": "Entrada de menús y diálogos."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      },
+      {
+        "name": "alto-bajo",
+        "value": "max-height: 560px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botón de consulta",
+      "kind": "button",
+      "refersTo": "boton-consulta",
+      "description": "Acción principal del panel de filtros: consulta las obras.",
+      "html": "<button class=\"ds-btn-consulta\">Consultar Obra de captación</button>",
+      "css": ".ds-btn-consulta{background:#15803d;color:#fff;padding:8px 16px;border:0;border-radius:4px;font:500 14px/1.4 ui-sans-serif,system-ui,sans-serif;cursor:pointer;transition:background .2s}.ds-btn-consulta:hover{background:#166534}.ds-btn-consulta:focus-visible{outline:2px solid #0891b2;outline-offset:2px}.ds-btn-consulta:disabled{background:#d1d5db;cursor:not-allowed}"
+    },
+    {
+      "name": "Botón Filtros (móvil)",
+      "kind": "button",
+      "refersTo": "boton-filtros-movil",
+      "description": "Abre el panel de filtros en móvil; píldora de 44 px con etiqueta.",
+      "html": "<button class=\"ds-btn-filtros\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M3 6h18M3 12h18M3 18h18\"/></svg><span>Filtros</span></button>",
+      "css": ".ds-btn-filtros{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border:0;border-radius:9999px;background:#0e7490;color:#fff;font:600 14px/1 ui-sans-serif,system-ui,sans-serif;box-shadow:0 10px 15px -3px rgb(0 0 0/.1);cursor:pointer}.ds-btn-filtros:hover{background:#0891b2}.ds-btn-filtros:focus-visible{outline:2px solid #0891b2;outline-offset:2px}"
+    },
+    {
+      "name": "Chip de rango",
+      "kind": "chip",
+      "refersTo": "chip-rango",
+      "description": "Atajo de rango de fechas de un gráfico; activo en azul.",
+      "html": "<div style=\"display:flex;gap:4px\"><button class=\"ds-chip\">Último año</button><button class=\"ds-chip ds-chip-on\" aria-pressed=\"true\">Todo</button></div>",
+      "css": ".ds-chip{min-height:36px;padding:0 12px;border:1px solid #c3c2b7;border-radius:9999px;background:#fff;color:#52514e;font:500 12px ui-sans-serif,system-ui,sans-serif;cursor:pointer}.ds-chip:hover{background:#f1f0ec}.ds-chip-on{background:#256abf;border-color:#256abf;color:#fff}.ds-chip:focus-visible{outline:2px solid #2a78d6;outline-offset:2px}"
+    },
+    {
+      "name": "Campo de texto",
+      "kind": "input",
+      "refersTo": "campo",
+      "description": "Filtro de código de obra; 16 px en móvil para evitar el zoom de iOS.",
+      "html": "<input class=\"ds-input\" placeholder=\"Ej: PB-1234\" />",
+      "css": ".ds-input{width:100%;min-height:40px;padding:8px 12px;border:1px solid #d1d5db;border-radius:4px;background:#fff;color:#111827;font:400 14px ui-sans-serif,system-ui,sans-serif}.ds-input::placeholder{color:#6b7280}.ds-input:hover{border-color:#6b7280}.ds-input:focus{outline:0;border-color:#0e7490;box-shadow:0 0 0 2px rgb(8 145 178/.4)}"
+    },
+    {
+      "name": "Encabezado",
+      "kind": "nav",
+      "refersTo": "barra-encabezado",
+      "description": "Barra institucional de 64 px con degradado cian vertical y sin animaciones.",
+      "html": "<header class=\"ds-header\"><div><strong>Aguas Transparentes</strong><span>Visualizador de Extracciones Efectivas</span></div></header>",
+      "css": ".ds-header{height:64px;display:flex;align-items:center;padding:0 24px;color:#fff;background:linear-gradient(to bottom,#0e7490,#164e63);box-shadow:0 4px 6px -1px rgb(0 0 0/.1)}.ds-header div{display:flex;flex-direction:column;line-height:1.25;font-family:ui-sans-serif,system-ui,sans-serif}.ds-header strong{font-size:20px;font-weight:700}.ds-header span{font-size:12px;color:#cffafe}"
+    },
+    {
+      "name": "Tarjeta de gráfico",
+      "kind": "card",
+      "refersTo": "tarjeta-grafico",
+      "description": "Contenedor de todo gráfico: marca de familia junto al título, acciones a la derecha.",
+      "html": "<section class=\"ds-card\"><h4><i class=\"ds-marca\"></i>Caudal por tiempo</h4><p>En L/s</p></section>",
+      "css": ".ds-card{padding:12px;border:1px solid #e1e0d9;border-radius:8px;background:#fcfcfb;color:#0b0b0b;font-family:ui-sans-serif,system-ui,sans-serif}.ds-card h4{display:flex;align-items:center;gap:8px;margin:0;font-size:14px;font-weight:600}.ds-card p{margin:0;font-size:12px;color:#52514e}.ds-marca{display:inline-block;width:10px;height:10px;border-radius:3px;background:#2a78d6}"
+    },
+    {
+      "name": "Caja de estadística",
+      "kind": "card",
+      "refersTo": "",
+      "description": "Cifra con rótulo, tono por sección (aquí azul).",
+      "html": "<div class=\"ds-stat\"><p>Total de registros con caudal</p><strong>1.284</strong></div>",
+      "css": ".ds-stat{padding:12px;border-radius:8px;background:#eff6ff;font-family:ui-sans-serif,system-ui,sans-serif;box-shadow:0 1px 2px rgb(0 0 0/.05)}.ds-stat p{margin:0 0 4px;font-size:12px;color:#4b5563}.ds-stat strong{font-size:24px;font-weight:700;color:#1e3a8a}"
+    }
+  ],
+  "narrative": {
+    "northStar": "El Atlas Hidrográfico",
+    "overview": "**Creative North Star: \"El Atlas Hidrográfico\"**\n\nUn atlas oficial que se puede consultar. El mapa ocupa el protagonismo y todo lo demás —filtros, paneles de análisis, gráficos— son láminas de datos que se abren sobre él: sobrias, exactas y siempre con el dato detrás. La voz es institucional y calma (la de la DGA con Duoc UC); el dato es el protagonista y la interfaz no compite con él. Es una herramienta de consulta, no una página de presentación.\n\nLa densidad es media. Los paneles laterales llevan mucha información en pocas líneas (cifras, etiquetas, gráficos), así que el sistema se apoya en jerarquía por peso y tamaño, bordes finos y mucho texto en gris neutro, y reserva el color para lo que significa algo: el tipo de obra, la familia de datos (extracción o derechos) y el estado de una acción. El color por sección es una decisión confirmada: cada área de análisis puede llevar su propio tono, siempre acompañado de rótulo textual.",
+    "keyCharacteristics": [
+      "El mapa manda; los paneles se superponen al borde, nunca lo reemplazan en pantallas anchas.",
+      "Cian institucional como identidad y acento de acciones; neutros fríos para todo lo demás.",
+      "Color con significado: naranja/azul por tipo de obra, azul/aqua/violeta por familia de datos.",
+      "Sobrio y preciso: radios medianos, bordes finos, sombras solo en lo que flota.",
+      "Primero móvil para el público general: mapa a la vista al abrir y controles táctiles de 44 px.",
+      "Accesible por diseño (WCAG 2.1 AA): foco visible, vista de tabla de cada gráfico, nada se comunica solo con color."
+    ],
+    "rules": [
+      {
+        "name": "The Color-Means-Something Rule",
+        "body": "Un color se usa solo si dice algo: tipo de obra, familia de datos, estado de una acción o identidad institucional. Nunca por decoración, y nunca como único canal: siempre con rótulo, leyenda o forma.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Families Rule",
+        "body": "Extracción vive en azul (y naranja solo para la altura limnimétrica); derechos vive en aqua y violeta. Una familia no toma prestados los colores de la otra.",
+        "section": "colors"
+      },
+      {
+        "name": "The Text-Never-Wears-Series-Color Rule",
+        "body": "El texto va en tinta; la identidad de una serie la da la marca de color junto a él.",
+        "section": "colors"
+      },
+      {
+        "name": "The Twelve-Pixel Floor Rule",
+        "body": "Ningún texto informativo baja de 12 px, tampoco en móvil. Los campos de formulario usan 16 px en móvil para evitar el zoom automático de iOS.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat-Unless-Floating Rule",
+        "body": "Una superficie tiene sombra únicamente si cubre parte del mapa o de otro panel. Las tarjetas dentro de un panel usan borde, no sombra.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do dejar el mapa visible al abrir en móvil; los filtros se abren a pedido.",
+      "Do usar cian institucional (#0e7490) para identidad y acciones, y neutros grises para el resto.",
+      "Do acompañar cada color de datos con rótulo, leyenda o forma (la leyenda de un gráfico hasta puede ocultar series).",
+      "Do ofrecer vista de tabla y descarga CSV en todo gráfico: el dato exacto siempre alcanzable.",
+      "Do mantener 12 px como mínimo de texto y 44 px como objetivo táctil.",
+      "Do usar la variante oscura del color de obra (#c2410c, #1d5fa8) cuando el color acompaña texto o fondo de botón.",
+      "Do filtrar a la ventana de fechas antes de reducir los puntos de un gráfico."
+    ],
+    "donts": [
+      "Don't usar el color como único canal de información.",
+      "Don't mezclar familias: extracción en azul, derechos en aqua/violeta; no al revés.",
+      "Don't dibujar acentos de borde lateral de color en tarjetas, popups o avisos: la identidad de familia va como marca junto al título.",
+      "Don't poner texto sobre fondos de color si no alcanza 4,5:1 (revisar el verde de consulta, que con blanco queda bajo ese umbral).",
+      "Don't extender el texto con degradado animado de `.cuenca-analizar` / `.subcuenca-analizar`: es heredado, sin criterio de sistema.",
+      "Don't agregar fuentes web ni librerías de componentes pesadas: el sistema es Tailwind más la sans de sistema, y el JavaScript inicial debe seguir liviano.",
+      "Don't mostrar un año sin dato, una coordenada inválida o una base que despierta como si fueran \"cero\": se explican."
+    ]
+  }
+}
