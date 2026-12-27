@@ -8,6 +8,7 @@ import { useState, useEffect } from 'react';
 import SingleTimeSeriesChart from '../charts/SingleTimeSeriesChart';
 import { COLOR } from '../charts/base/tema';
 import DerechosTab from './DerechosTab';
+import PrediccionNivelFreatico from './PrediccionNivelFreatico';
 import { filterByMinYear } from '../../utils/timeConstants';
 import { getTiposTransmision, TIPO_TRANSMISION_LABEL } from '../../constants/tipoTransmision';
 import { getUTMParaMostrar, formatUTM } from '../../utils/utmConverter.js';
@@ -638,6 +639,18 @@ export default function SidebarPunto({
             </div>
           )}
         </div>
+      )}
+
+      {/* Predicción del nivel freático: al final del detalle, cuando ya están las series */}
+      {graphicsPuntosLoading === 2 && (
+        <PrediccionNivelFreatico
+          key={clavePunto}
+          serieNivel={datosNivelFreatico?.nivel_por_tiempo}
+          serieCaudal={graficosPuntosData?.caudal_por_tiempo}
+          punto={punto}
+          codigoObra={codigoObra}
+          apiService={apiService}
+        />
       )}
 
         </>

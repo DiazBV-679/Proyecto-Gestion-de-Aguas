@@ -13,6 +13,9 @@ export default defineConfig({
   // nunca con "/..." literal, o se rompen bajo esa ruta.
   base: process.env.BASE_PATH || '/',
 
+  // Oculta la barra de herramientas de Astro que aparece abajo al desarrollar.
+  devToolbar: { enabled: false },
+
   integrations: [react()],
 
   vite: {
@@ -68,7 +71,8 @@ export default defineConfig({
           // Permitir tiles de mapas y imágenes externas
           "img-src 'self' data: https: http:",
           // Permitir conexión a la API
-          "connect-src 'self' https://backend-aguas-transparentes-e8etcvdfabf9d3aj.westus3-01.azurewebsites.net https://*.in.applicationinsights.azure.com",
+          // (localhost:8000 es conexion-bd, el servicio que lee la base de datos en el PC)
+          "connect-src 'self' http://localhost:8000 https://backend-aguas-transparentes-e8etcvdfabf9d3aj.westus3-01.azurewebsites.net https://*.in.applicationinsights.azure.com",
           "font-src 'self' data:",
           "object-src 'none'",
           "base-uri 'self'",
