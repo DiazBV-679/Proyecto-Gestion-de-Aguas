@@ -21,6 +21,7 @@ export const API_ENDPOINTS = {
   PUNTOS_ESTADISTICAS: '/api/puntos/estadisticas',
   PUNTOS_SERIES_TIEMPO_CAUDAL: '/api/puntos/series_de_tiempo/caudal',
   PUNTOS_SERIES_TIEMPO_NIVEL_FREATICO: '/api/puntos/series_de_tiempo/nivel_freatico',
+  PUNTOS_SERIES_TIEMPO_HORARIA: '/api/puntos/series_de_tiempo/horaria',
   PUNTOS_SERIES_TIEMPO_TOTALIZADOR: '/api/puntos/series_de_tiempo/totalizador',
   PUNTOS_SERIES_TIEMPO_ALTURA_LIMNIMETRICA: '/api/puntos/series_de_tiempo/altura_linimetrica',
   PUNTOS_EXTRACCION_ANUAL: '/api/puntos/extraccion_anual',

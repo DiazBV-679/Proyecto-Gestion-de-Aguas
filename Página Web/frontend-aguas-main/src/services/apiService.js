@@ -250,6 +250,11 @@ class ApiService {
     return this.request(`${API_ENDPOINTS.PUNTOS_SERIES_TIEMPO_NIVEL_FREATICO}?${this._paramsPunto(utmNorte, utmEste, codigoObra)}`);
   }
 
+  // Caudal y nivel freático hora a hora (últimos 60 días con datos), para la predicción por hora.
+  async getPuntosSerieHoraria(utmNorte, utmEste, codigoObra = null) {
+    return this.request(`${API_ENDPOINTS.PUNTOS_SERIES_TIEMPO_HORARIA}?${this._paramsPunto(utmNorte, utmEste, codigoObra)}`);
+  }
+
   async getPuntosSeriesTiempoTotalizador(utmNorte, utmEste, codigoObra = null) {
     return this.request(`${API_ENDPOINTS.PUNTOS_SERIES_TIEMPO_TOTALIZADOR}?${this._paramsPunto(utmNorte, utmEste, codigoObra)}`);
   }
