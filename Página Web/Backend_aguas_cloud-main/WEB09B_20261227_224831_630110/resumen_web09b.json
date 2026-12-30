@@ -1,0 +1,132 @@
+{
+  "hipotesis": "L/s constantes por mes y volumen en m3 durante 365 días. No acredita unidades ni autorización.",
+  "declaraciones_todas_las_versiones": 8333,
+  "estados": {
+    "coincide": 2705,
+    "diferencia_mayor": 1836,
+    "diferencia_hasta_medio_m3": 202,
+    "ambos_cero_sin_evidencia": 6,
+    "no_comparable": 3584
+  },
+  "motivos_no_exclusivos": {
+    "sin_volumen": 3584,
+    "meses_incompletos": 538
+  },
+  "perfiles_comparables": {
+    "constante": 4629,
+    "variable": 120
+  },
+  "prueba": [
+    {
+      "declaracion": 10543,
+      "codigo": "OB-0503-568",
+      "version": 1,
+      "meses": 12,
+      "volumen_origen": "630720.0",
+      "estimacion_m3_365": "630720.00",
+      "diferencia_absoluta": "0.00",
+      "perfil": "constante",
+      "estado": "coincide",
+      "motivos": ""
+    }
+  ],
+  "totalizador_prueba": [
+    {
+      "obra": 10330,
+      "anio": 2019,
+      "dias": 4,
+      "estado": "avance",
+      "primera": "2019-09-18",
+      "ultima": "2019-12-20",
+      "retrocesos_internos": 0,
+      "diferencia_m3": "10100.0"
+    },
+    {
+      "obra": 10330,
+      "anio": 2020,
+      "dias": 13,
+      "estado": "avance",
+      "primera": "2020-01-20",
+      "ultima": "2020-12-20",
+      "retrocesos_internos": 0,
+      "diferencia_m3": "56378.0"
+    },
+    {
+      "obra": 10330,
+      "anio": 2021,
+      "dias": 9,
+      "estado": "avance",
+      "primera": "2021-01-20",
+      "ultima": "2021-09-20",
+      "retrocesos_internos": 0,
+      "diferencia_m3": "75009.0"
+    },
+    {
+      "obra": 10330,
+      "anio": 2022,
+      "dias": 0,
+      "estado": "sin_lecturas_utilizables",
+      "primera": null,
+      "ultima": null,
+      "retrocesos_internos": 0,
+      "diferencia_m3": null
+    },
+    {
+      "obra": 10330,
+      "anio": 2023,
+      "dias": 266,
+      "estado": "avance",
+      "primera": "2023-03-05",
+      "ultima": "2023-12-31",
+      "retrocesos_internos": 0,
+      "diferencia_m3": "177486.0"
+    },
+    {
+      "obra": 10330,
+      "anio": 2024,
+      "dias": 314,
+      "estado": "avance",
+      "primera": "2024-01-01",
+      "ultima": "2024-12-31",
+      "retrocesos_internos": 0,
+      "diferencia_m3": "41119.0"
+    },
+    {
+      "obra": 10330,
+      "anio": 2025,
+      "dias": 6,
+      "estado": "avance",
+      "primera": "2025-01-01",
+      "ultima": "2025-01-06",
+      "retrocesos_internos": 0,
+      "diferencia_m3": "1741.0"
+    },
+    {
+      "obra": 10330,
+      "anio": 2026,
+      "dias": 113,
+      "estado": "avance",
+      "primera": "2026-04-21",
+      "ultima": "2026-09-05",
+      "retrocesos_internos": 0,
+      "diferencia_m3": "2607.0"
+    }
+  ],
+  "componentes_y_lineas": [
+    "components/charts/CaudalConDerechosChart.jsx:49",
+    "components/charts/CaudalConDerechosChart.jsx:66",
+    "components/charts/CaudalConDerechosChart.jsx:105",
+    "components/charts/ExtraccionesVsPermitidoChart.jsx:124",
+    "components/charts/ExtraccionesVsPermitidoChart.jsx:127",
+    "components/sidebars/DerechosTab.jsx:31",
+    "components/sidebars/DerechosTab.jsx:78",
+    "components/sidebars/DerechosTab.jsx:79",
+    "components/sidebars/DerechosTab.jsx:83",
+    "components/sidebars/DerechosTab.jsx:111",
+    "components/sidebars/DerechosTab.jsx:118",
+    "components/sidebars/DerechosTab.jsx:124",
+    "components/sidebars/DerechosTab.jsx:235",
+    "components/sidebars/SidebarPunto.jsx:419",
+    "services/apiService.js:270"
+  ]
+}

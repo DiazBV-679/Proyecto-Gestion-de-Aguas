@@ -1,0 +1,13 @@
+WEB09D · Aguas Transparentes · actualización local sobre WEB09C
+Mantén iniciar_web09.py. Detén npm run dev. Extrae WEB09D junto a WEB09C en frontend-aguas-main. Desde esa raíz ejecuta en PowerShell
+
+node .\WEB09D\pruebas.mjs
+py -3.12 .\WEB09D\instalar.py
+py -3.12 .\WEB09D\instalar.py --aplicar
+npm run dev
+
+La comprobación previa reconoce los tres archivos de WEB09C. Si cambiaron, no los sobrescribe. Conserva WEB09D/respaldo y WEB09C/respaldo. Para regresar a WEB09C, detén npm y usa
+py -3.12 .\WEB09D\instalar.py --restaurar
+
+Abre OB-0503-568, Derechos, Todo. Revisa que el indicador de 2021 sea azul. Abre el desplegable bajo el gráfico anual. Con el conjunto de prueba, solo 2024 tiene avance y lecturas en ambos extremos. Deben figurar 41.119 m³ y 6,52 % bajo el supuesto indicado. Con un rango limitado a 2025 no se calcula porcentaje.
+Se divide la diferencia del contador en m³ por la referencia y se multiplica por 100. Se requiere una sola declaración. Se usa volumen_m3 si es positivo. Cuando falta se ofrece una simulación solo si el valor original es positivo y la comprobación a 365 días de WEB09C coincide o difiere hasta 0,5 m³. La versión de referencia puede ser diferente de la vigente en el año observado. No acredita autorización ni permite evaluar cumplimiento. Los retrocesos intermedios no se detectan desde las fechas extremas.

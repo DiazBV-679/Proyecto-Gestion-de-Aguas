@@ -1,0 +1,15 @@
+Aguas Transparentes · WEB09C
+Extrae el ZIP una sola vez de modo que frontend-aguas-main/WEB09C/instalar.py exista. Abre PowerShell en frontend-aguas-main. Mantén iniciar_web09.py en el backend. Detén npm run dev mientras se copian archivos.
+
+node .\WEB09C\pruebas.mjs
+py -3.12 .\WEB09C\instalar.py
+py -3.12 .\WEB09C\instalar.py --aplicar
+npm run dev
+
+El primer comando verifica las funciones de cálculo. El segundo comprueba los dos originales y la ausencia del módulo nuevo. La instalación respalda ambos JSX en WEB09C/respaldo y agrega src/components/calculosMEE.js. Conserva el respaldo fuera de los archivos que vayas a publicar. Para deshacer, detén npm y ejecuta desde la misma carpeta
+py -3.12 .\WEB09C\instalar.py --restaurar
+
+Validación local
+Busca OB-0503-568, abre Analizar punto y luego Derechos. Debe verse una declaración 10543 con 630.720 y 20 en cada mes. Abre el detalle para ver el cálculo condicional a 365 días. No se usa el extracto como autorización. Sin catálogo no hay línea de volumen permitido.
+En Todo, 2022 queda sin barra. En 2025 se muestran 6 días del 1 al 6 de enero. El azul señala fechas parciales y el verde exige ambas fechas extremas del año, sin implicar 100 % de lecturas. Los años sin observación se completan solo entre el primero y el último que devuelve la API.
+La interfaz conserva la diferencia entre lecturas suministrada por WEB09. No detecta reinicios internos que la API no informe. No modifica SQL, el backend, el despliegue ni las reglas de caudal. La clasificación matemática es exploratoria. Las diferencias de redondeo de punto flotante cercanas a cero se tratan como coincidencias.

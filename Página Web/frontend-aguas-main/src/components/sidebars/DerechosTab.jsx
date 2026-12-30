@@ -1,3 +1,4 @@
+import { revisarDeclaracion, mesesMEE } from '../calculosMEE.js';
 import { useState, useEffect } from 'react';
 import CaudalConDerechosChart from '../charts/CaudalConDerechosChart';
 import ExtraccionesVsPermitidoChart from '../charts/ExtraccionesVsPermitidoChart';
@@ -7,6 +8,44 @@ import { COLOR } from '../charts/base/tema';
 const MESES_ABREV = ['E', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'];
 
 const NUM_ES = new Intl.NumberFormat('es-CL');
+
+const numeroMEE = new Intl.NumberFormat('es-CL', {maximumSignificantDigits: 12});
+const mostrar = v => Number.isFinite(v) ? numeroMEE.format(v) : '—';
+
+function DeclaracionMEE({ dato, codigo }) {
+  const a = revisarDeclaracion(dato);
+  const aviso = a.estado === 'Requiere revisión' || a.estado === 'Diferencia menor';
+  return (
+    <section className="rounded-lg border border-teal-200 bg-white p-4 text-sm text-gray-800">
+      <div className="flex items-center justify-between gap-2 flex-wrap">
+        <h3 className="font-semibold text-teal-900">Declaración MEE · {codigo}</h3>
+        <span className={aviso ? 'rounded bg-amber-100 px-2 py-1 text-xs text-amber-900' : 'rounded bg-slate-100 px-2 py-1 text-xs text-slate-800'}>
+          {a.estado}
+        </span>
+      </div>
+      <p className="text-xs text-gray-600 mt-1">Registro {dato.declaracion} · Versión {dato.version_obra} · Código de tipo {dato.tipo_origen ?? '—'}</p>
+      <div className="grid grid-cols-2 gap-3 my-3">
+        <div className="bg-teal-50 p-3 rounded-lg"><p className="text-xs">Volumen anual de origen</p>
+          <strong className="text-lg tabular-nums break-words">{mostrar(dato.volumen_origen)}</strong></div>
+        <div className="bg-teal-50 p-3 rounded-lg"><p className="text-xs">{a.constante ? 'Caudal mensual de origen' : 'Meses con caudal válido'}</p>
+          <strong className="text-lg tabular-nums">{a.constante ? mostrar(a.q[0]) : a.n+' / 12'}</strong>
+          {a.constante && <span className="text-xs"> · 12 meses</span>}</div>
+      </div>
+      <p className="text-xs leading-5 text-gray-700">Unidades de origen pendientes de validación. La declaración no acredita un volumen autorizado.</p>
+      <details className="mt-3 border-t border-gray-200 pt-2">
+        <summary className="cursor-pointer font-semibold text-teal-800">Ver meses y cálculo de coherencia</summary>
+        <table className="w-full text-xs tabular-nums my-3">
+          <thead><tr><th className="text-left py-1">Mes</th><th className="text-right">Caudal de origen</th></tr></thead>
+          <tbody>{mesesMEE.map((m,i)=><tr key={m} className="border-t border-gray-100">
+            <td className="capitalize py-1">{m}</td><td className="text-right">{mostrar(a.q[i])}</td></tr>)}</tbody>
+        </table>
+        <p className="text-xs leading-5">Se suponen L/s constantes durante cada mes y un año de 365 días. La comparación usa el volumen de origen como si estuviera en m³. El guion indica un dato ausente.</p>
+        {a.estimado != null ? <p className="text-xs mt-2">Estimación de prueba <b>{mostrar(a.estimado)} m³</b> · Diferencia absoluta <b>{mostrar(a.diferencia)} m³</b>. Hasta 0,5 m³ de diferencia se clasifica como menor. Dos ceros no permiten inferir unidades.</p> :
+          <p className="text-xs mt-2">Se requieren doce caudales y un volumen anual, todos no negativos.</p>}
+      </details>
+    </section>
+  );
+}
 
 export default function DerechosTab({
   punto,
@@ -19,35 +58,41 @@ export default function DerechosTab({
 }) {
   const [derechos, setDerechos] = useState(null);
   const [extraccionAnual, setExtraccionAnual] = useState([]);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [estadoAnual, setEstadoAnual] = useState("cargando");
   const [error, setError] = useState(null);
   const [tooltipMes, setTooltipMes] = useState(null);
 
   useEffect(() => {
     if (!punto?.utm_norte || !punto?.utm_este || !apiService) return;
+    let vigente = true;
     setLoading(true);
     setDerechos(null);
     setError(null);
     apiService.getPuntoDerechos(punto.utm_norte, punto.utm_este, codigoObra)
-      .then(data => setDerechos(data))
+      .then(data => { if (vigente) setDerechos(data); })
       .catch(err => {
+        if (!vigente) return;
         if (err?.response?.status === 404) {
           setDerechos(null);
         } else {
           setError('Error al cargar derechos de agua.');
         }
       })
-      .finally(() => setLoading(false));
+      .finally(() => { if (vigente) setLoading(false); });
+    return () => { vigente = false; };
   }, [punto?.utm_norte, punto?.utm_este, codigoObra, apiService]);
 
   // La extracción anual se pide junto con los gráficos y no al abrir la
   // pestaña: solo la usa el gráfico, que está detrás del botón de carga.
   useEffect(() => {
+    setExtraccionAnual([]);
+    setEstadoAnual("cargando");
     if (!graficosListos || !punto?.utm_norte || !punto?.utm_este || !apiService) return;
     let vigente = true;
     apiService.getPuntoExtraccionAnual(punto.utm_norte, punto.utm_este, codigoObra)
-      .then(data => { if (vigente) setExtraccionAnual(data?.extraccion_anual ?? []); })
-      .catch(() => { if (vigente) setExtraccionAnual([]); });
+      .then(data => { if (vigente) {setExtraccionAnual(data?.extraccion_anual ?? []); setEstadoAnual("listo");} })
+      .catch(() => { if (vigente) setEstadoAnual("error"); });
     return () => { vigente = false; };
   }, [graficosListos, punto?.utm_norte, punto?.utm_este, codigoObra, apiService]);
 
@@ -63,19 +108,9 @@ export default function DerechosTab({
     return <p className="text-sm text-red-500 p-4">{error}</p>;
   }
 
-  if (!derechos) {
-    return (
-      <p className="text-sm text-gray-500 p-4">Sin derechos de agua registrados para este punto.</p>
-    );
-  }
-
-  // Caudal autorizado (observación 6.3): solo cuenta el del catálogo de Derechos
-  // Concedidos (el CPA). Si la obra no está en el catálogo, o el catálogo no trae
-  // caudal volumétrico para ella, NO se muestra un caudal autorizado: el extracto
-  // que cada usuario registra en sus mediciones no es un dato oficial, y es mejor
-  // decir que no hay derecho que presentar una cifra que no lo es.
-  const catalogo = derechos.catalogo ?? null;
-  const desdeCatalogo = derechos.caudal_autorizado?.fuente === 'catalogo';
+  const declaraciones = derechos?.declaraciones ?? [];
+  const catalogo = derechos?.catalogo ?? null;
+  const desdeCatalogo = derechos?.caudal_autorizado?.fuente === 'catalogo' && !!derechos?.caudal_autorizado?.mensual_ls;
   const caudalAutorizado = desdeCatalogo ? derechos.caudal_autorizado.mensual_ls : null;
 
   const valores = caudalAutorizado ? MESES.map(m => caudalAutorizado[m] ?? 0) : [];
@@ -94,13 +129,21 @@ export default function DerechosTab({
       {/* Titular de la obra. Va antes de los stat boxes porque identifica a la
           obra, no es una cifra del derecho. El dato sale de la tabla base: el
           pipeline no lo arrastra a Puntos_Mapa. */}
-      {derechos.usuario_obra && (
+      {derechos?.usuario_obra && (
         <div className="bg-green-50 border border-green-200 rounded-lg p-3">
           <p className="text-xs text-green-700 font-semibold mb-1">Usuario de la obra</p>
           <p className="text-sm font-bold text-green-900 break-words">{derechos.usuario_obra}</p>
         </div>
       )}
 
+      {declaraciones.map(d => <DeclaracionMEE key={d.declaracion} dato={d} codigo={derechos.codigo_obra || codigoObra} />)}
+      {!derechos && <p className="text-sm text-gray-600">Sin extracto disponible para esta obra.</p>}
+      {!catalogo && !desdeCatalogo ? (
+        <section className="rounded-lg bg-slate-50 border border-slate-200 p-3 text-sm">
+          <h3 className="font-semibold text-slate-800">Catálogo de Derechos Concedidos (CPA)</h3>
+          <p className="mt-1 text-slate-600 text-xs leading-5">Catálogo no disponible en esta consulta. No se puede confirmar el ejercicio del derecho, el caudal autorizado ni el volumen permitido.</p>
+        </section>
+      ) : (<>
       {/* Stat boxes */}
       <div className="grid grid-cols-2 gap-3">
         <div className="bg-green-50 border border-green-200 rounded-lg p-3 text-center">
@@ -115,7 +158,7 @@ export default function DerechosTab({
             <>
               <p className="text-base font-bold text-green-900">No informado</p>
               <p className="text-xs text-gray-500 mt-1">
-                La obra no figura en el catálogo de Derechos Concedidos (CPA).
+                El catálogo no informa el ejercicio del derecho.
               </p>
             </>
           )}
@@ -232,11 +275,12 @@ export default function DerechosTab({
           <p className="text-sm text-gray-700 mt-1">
             {catalogo
               ? 'Esta obra figura en el catálogo de Derechos Concedidos, pero sin caudal volumétrico.'
-              : 'Esta obra no figura en el catálogo de Derechos Concedidos: no tiene caudal autorizado informado.'}
+              : 'Caudal del catálogo no disponible.'}
           </p>
         </div>
       )}
 
+      </>)}
       {/* Time series */}
       {graficosListos ? (
         <>
@@ -246,10 +290,13 @@ export default function DerechosTab({
             titulo={desdeCatalogo ? 'Caudal medido vs CPA' : 'Caudal medido'}
             unidad="L/s"
           />
+          {estadoAnual === "error" ? <p role="alert">No se pudo consultar el totalizador.</p> :
+           estadoAnual === "cargando" ? <p role="status">Cargando totalizador…</p> :
           <ExtraccionesVsPermitidoChart
             extraccionAnual={extraccionAnual}
             volumenAnual={volumenCpa}
-          />
+            declaraciones={declaraciones}
+          />}
         </>
       ) : graphicsPuntosLoading === 3 ? (
         <div role="alert" className="rounded-md border border-red-200 bg-red-50 p-3 text-sm text-red-800">

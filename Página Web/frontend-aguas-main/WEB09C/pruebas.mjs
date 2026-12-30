@@ -1,0 +1,16 @@
+import {readFileSync} from 'node:fs';
+import assert from 'node:assert/strict';
+const code=readFileSync(new URL('./src/components/calculosMEE.js',import.meta.url));
+const {mesesMEE,revisarDeclaracion,prepararAnios}=await import('data:text/javascript;base64,'+code.toString('base64'));
+const d={mensual_origen:Object.fromEntries(mesesMEE.map(m=>[m,20])),volumen_origen:630720};
+assert.equal(revisarDeclaracion(d).estado,'Coincidente');
+assert.equal(revisarDeclaracion({...d,volumen_origen:630720.5}).estado,'Diferencia menor');
+assert.equal(revisarDeclaracion({...d,volumen_origen:630722}).estado,'Requiere revisión');
+assert.equal(revisarDeclaracion({...d,volumen_origen:null}).estado,'No comparable');
+assert.equal(revisarDeclaracion({...d,mensual_origen:{}}).estado,'No comparable');
+assert.equal(revisarDeclaracion({volumen_origen:0,mensual_origen:Object.fromEntries(mesesMEE.map(m=>[m,0]))}).estado,'Ambos en cero');
+const filas=prepararAnios([{anio:2021},{anio:2023},{anio:2024,fecha_inicial:'2024-01-01',fecha_final:'2024-12-31',dias_con_lectura:314},{anio:2025,fecha_inicial:'2025-01-01',fecha_final:'2025-01-06',dias_con_lectura:6,extraccion_litros:1741000}]);
+assert.equal(filas[1].año,2022);assert.equal(filas[1].extraccion,null);assert.equal(filas[1].estado,'Sin lecturas');
+assert.equal(filas[3].cobertura,'85,79 %');assert.equal(filas[4].periodo,'01/01 – 06/01');assert.equal(filas[4].estado,'Parcial');
+assert.equal(filas[4].cobertura,'1,64 %');assert.equal(filas[4].extraccion,1741000);
+console.log('Pruebas WEB09C correctas.');

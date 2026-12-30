@@ -1,0 +1,16 @@
+WEB05 | Vista previa de desarrollo para GestionHidrica
+Extrae la carpeta web05 dentro de Backend_aguas_cloud-main. Desde la raíz del backend, con .venv activo y el mismo usuario de Windows que probó iniciar_local.py, ejecuta
+
+python .\web05\mapa.py --confiar-certificado-local
+python .\web05\mapa.py --confiar-certificado-local --aplicar
+python .\iniciar_local.py --diagnostico --confiar-certificado-local
+python .\iniciar_local.py --confiar-certificado-local
+
+Enter para instancia predeterminada y GestionHidrica para la base. El argumento del certificado es exclusivo para localhost de desarrollo. Mantén PUBLIC_API_URL=http://localhost:8000 y npm run dev en el frontend.
+Revisa /api/health, /api/test-db, /api/cuencas, /api/puntos?limit=5 en http://localhost:8000 y después el mapa en http://localhost:4321.
+
+Sin --aplicar solo se leen versiones y polígonos. Si cambia la ubicación, añade --geo "C:\ruta\shacs_10pct.geojson" en ambos comandos. Los pares () quedan fuera, (18, 19) son ambiguos y solo se incluyen (18,) o (19,). La etiqueta 1 o 2 no decide el huso.
+Se asume UTM sur WGS84. La máscara SHAC simplificada es un criterio exploratorio de visualización, no valida la cuenca ni garantiza la zona. Puede excluir especialmente obras superficiales o aceptar ubicaciones erróneas. coordenada_valida aquí solo indica candidato único. No publicar esta prueba ni usarla para análisis. Para validar se necesita la máscara BNA del procedimiento de georreferenciación del proyecto.
+Con --aplicar se requieren permisos para crear esquemas, vistas, tablas e índices. Detén las cargas ETL. Se resume mee.Medicion completa una vez por instalación, sin copiar filas individuales. Puede tardar. No se modifican tablas originales. El resumen y las zonas quedan congelados. Si las cargas cambian, retirar la prueba y reinstalar. No ejecutar mapa.sql directamente. Una instalación previa bloquea otra. La transacción se confirma tras comprobar los conteos. Ante errores la conexión se cierra sin confirmar.
+Los conteos representan obras, filas obra/canal y pares de coordenadas distintos. Los canales no numéricos se agrupan en NULL. El promedio usa CaudalLs físico sin aplicar otros controles de calidad. Se selecciona la mayor versión y solo se dibujan obras con mediciones. La API agrupa coordenadas repetidas. Nombres de juntas, titulares y ejercicio de derechos se dejan sin informar. No incluye estadísticas avanzadas, descargas ni series históricas.
+retirar_web05.sql es opcional. Solo para retirar la prueba sin modificaciones en SSMS. Elimina seis vistas, las dos tablas auxiliares y el esquema web05. Conserva los esquemas api y dw. Nunca ejecutar los scripts de corte del repositorio para esta prueba.
